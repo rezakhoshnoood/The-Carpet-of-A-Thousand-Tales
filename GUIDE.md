@@ -5,10 +5,10 @@
 ---
 
 ## ۱) قرار دادن ویدیو داخل سایت
-1. ویدیوی اصلی از ریل اینستاگرامی ارائه‌شده، در `public/video/teaser.mp4` قرار گرفته و سایت آن را در بخش «فیلم» با نوار پیشرفت، صدا و تمام‌صفحه پخش می‌کند.
-2. گوشی بخش اول سایت پیش‌نمایشی متحرک از فریم‌های واقعی همان قالی را نشان می‌دهد.
-3. برای جایگزینی با نسخه‌ی اصلی باکیفیت‌تر، فایل عمودی خود (MP4 با کدک H.264) را با **همین نام** جایگزین کنید؛ یا در `src/config.ts` مقدار `videoSrc` را تغییر دهید.
-4. اگر فایل ویدیو در دسترس نباشد، سایت به‌طور خودکار **ریل اصلی اینستاگرام** را داخل گوشی بخش فیلم بارگذاری می‌کند.
+1. فایل `public/video/teaser.mp4` در حال حاضر داخل مخزن نیست؛ تا وقتی ویدیو اضافه نشود، بخش «فیلم» تلاش می‌کند ریل اینستاگرام را به‌عنوان جایگزین نمایش دهد.
+2. برای افزودن ویدیو، یک فایل عمودی MP4 با کدک H.264 در مسیر `public/video/teaser.mp4` قرار دهید. این فایل همراه سایت منتشر خواهد شد.
+3. در صورت استفاده از نشانی مستقیم یک MP4 دیگر، مقدار `videoSrc` را در `src/config.ts` تغییر دهید.
+4. گوشی بخش اول سایت پیش‌نمایشی متحرک از فریم‌های واقعی همان قالی را نشان می‌دهد.
 
 ## ۲) تصاویر
 تمام تصاویر فعلی از **خود فرش واقعی داخل ویدیوی اصلی** استخراج شده‌اند: نمای کامل قالی در `original-carpet.webp`، حاشیه‌ی گل‌دار در `carpet-border.webp`، طاق و گل‌ها در `carpet-floral.webp`، و قاب‌های واقعی قندیل، اسب، درختان، سوارکاران و آنتونی شرلی در فایل‌های `panel-*.webp`.
@@ -31,28 +31,29 @@
 - لینک مستقیم نسخه‌ی فارسی: `?lang=fa` — همه‌ی متن‌ها در `src/i18n.tsx` قابل ویرایش‌اند.
 
 ## ۵) انتشار در GitHub Pages
-این سایت روی GitHub Pages در یک زیرپوشه قرار می‌گیرد، نه در ریشه‌ی دامنه. برای همین `base` در `vite.config.ts` باید دقیقاً برابر نام مخزن باشد:
+سایت با GitHub Actions ساخته و منتشر می‌شود. فایل `.github/workflows/deploy.yml` با هر بار push به `main`، وابستگی‌ها را نصب می‌کند، `npm run build` را اجرا می‌کند و محتوای `dist` را در Pages منتشر می‌کند. در اولین راه‌اندازی، در GitHub به **Settings → Pages → Build and deployment → Source** بروید و **GitHub Actions** را انتخاب کنید. انتشار فقط سورس `src` کافی نیست؛ مرورگر به خروجی build نیاز دارد.
+
+`base` در `vite.config.ts` باید با نام مخزن هماهنگ باشد:
 
 ```ts
 base: "/The-Carpet-of-A-Thousand-Tales/"
 ```
 
-در GitHub، مسیر **Settings → Pages → Build and deployment** باید روی **Deploy from a branch** و پوشه‌ی **`/ (root)`** باشد. سپس کل محتوای پوشه‌ی `dist`، شامل `index.html` و `video/teaser.mp4`، باید در شاخه‌ی Pages آپلود شود. آپلود فقط کدهای `src` کافی نیست، چون GitHub Pages کد React را خودش نمی‌سازد.
-
-آدرس نهایی باید به این شکل باشد:
+آدرس سایت:
 
 `https://rezakhoshnoood.github.io/The-Carpet-of-A-Thousand-Tales/`
 
 ## ۶) ساخت نسخه‌ی نهایی
 ```bash
+npm ci
 npm run build
 ```
-خروجی: `dist/index.html` (همه‌چیز در یک فایل) + پوشه‌ی `dist/video/` برای ویدیو.
+خروجی در `dist/` ساخته می‌شود. برای انتشار خودکار، نیازی به commit کردن این پوشه نیست؛ GitHub Actions آن را می‌سازد و منتشر می‌کند.
 
 ---
 
 ### English (short)
-- **Video:** the provided Instagram reel is already included at `public/video/teaser.mp4`. Replace it with a higher-quality original file if available. The Instagram embed remains as a fallback.
+- **Video:** `public/video/teaser.mp4` is not included in the repository. Add your own MP4 there; otherwise the site falls back to the Instagram embed.
 - **Images:** visuals are real frames extracted from the reel, including the full carpet, its floral border, lamp, riders, trees, horse and portrait. Replace `src/assets/images/original-carpet.webp` with a higher-resolution original photograph when available.
 - **Behance:** open `#behance-kit` → download the cover + 1400px images (or ZIP) → upload to Behance, add the MP4 or the generated Instagram iframe via *Embed Media*. Then set `behanceUrl` in `src/config.ts`.
 - **Languages:** EN / FA toggle, or `?lang=fa`. Texts live in `src/i18n.tsx`.
