@@ -30,7 +30,20 @@
 - دکمه‌ی **EN / فا** در منوی بالا (با انیمیشن تعویض زبان و راست‌چین کامل).
 - لینک مستقیم نسخه‌ی فارسی: `?lang=fa` — همه‌ی متن‌ها در `src/i18n.tsx` قابل ویرایش‌اند.
 
-## ۵) ساخت نسخه‌ی نهایی
+## ۵) انتشار در GitHub Pages
+این سایت روی GitHub Pages در یک زیرپوشه قرار می‌گیرد، نه در ریشه‌ی دامنه. برای همین `base` در `vite.config.ts` باید دقیقاً برابر نام مخزن باشد:
+
+```ts
+base: "/The-Carpet-of-A-Thousand-Tales/"
+```
+
+در GitHub، مسیر **Settings → Pages → Build and deployment** باید روی **Deploy from a branch** و پوشه‌ی **`/ (root)`** باشد. سپس کل محتوای پوشه‌ی `dist`، شامل `index.html` و `video/teaser.mp4`، باید در شاخه‌ی Pages آپلود شود. آپلود فقط کدهای `src` کافی نیست، چون GitHub Pages کد React را خودش نمی‌سازد.
+
+آدرس نهایی باید به این شکل باشد:
+
+`https://rezakhoshnoood.github.io/The-Carpet-of-A-Thousand-Tales/`
+
+## ۶) ساخت نسخه‌ی نهایی
 ```bash
 npm run build
 ```

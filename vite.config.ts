@@ -10,6 +10,8 @@ const __dirname = path.dirname(__filename);
 
 // https://vite.dev/config/
 export default defineConfig({
+  // GitHub Pages serves this site from a repository subfolder.
+  base: "/The-Carpet-of-A-Thousand-Tales/",
   plugins: [react(), tailwindcss(), viteSingleFile()],
   resolve: {
     alias: {
